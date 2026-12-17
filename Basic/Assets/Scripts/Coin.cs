@@ -1,40 +1,38 @@
 using UnityEngine;
 
+[RequireComponent(typeof(BoxCollider2D))]
 public class Coin : MonoBehaviour
 {
-    [Header("회전 설정 (Rotation)")]
-    [Tooltip("초당 회전 각도 (도/초)")]
-    public float rotateSpeed = 90f;
+    [SerializeField] private int coinValue = 1;
 
-    [Tooltip("회전 축 (기본값: Y축 기준 제자리 회전)")]
-    public Vector3 rotationAxis = Vector3.up;
-
-    [Header("부유 움직임 설정 (Floating)")]
-    [Tooltip("위아래로 움직이는 최대 거리 (폭)")]
-    public float moveAmplitude = 0.2f;
-
-    [Tooltip("위아래로 움직이는 속도")]
-    public float moveFrequency = 2f;
-
-    private Vector3 startLocalPosition;
-
-    void Start()
+    private void Reset()
     {
-        // 시작 시점의 로컬 위치를 기준점으로 저장
-        startLocalPosition = transform.localPosition;
+        BoxCollider2D col = GetComponent<BoxCollider2D>();
+        col.isTrigger = true;
     }
 
-    void Update()
+    private void Awake()
     {
-        // 1. 지정된 축과 속도로 계속 회전
-        transform.Rotate(rotationAxis, rotateSpeed * Time.deltaTime, Space.World);
+        BoxCollider2D col = GetComponent<BoxCollider2D>();
+        if (!col.isTrigger)
+        {
+            col.isTrigger = true;
+        }
+    }
 
-        // 2. Sin 곡선을 이용해 위아래로 부드럽게 조금씩 움직임
-        float offsetY = Mathf.Sin(Time.time * moveFrequency) * moveAmplitude;
-        transform.localPosition = new Vector3(
-            startLocalPosition.x,
-            startLocalPosition.y + offsetY,
-            startLocalPosition.z
-        );
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        PlayerController player = other.GetComponent<PlayerController>();
+        if (player == null && !other.CompareTag("Player"))
+        {
+            return;
+        }
+
+        if (player != null)
+        {
+            player.AddCoin(coinValue);
+        }
+
+        Destroy(gameObject);
     }
 }
