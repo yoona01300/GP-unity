@@ -6,6 +6,7 @@ TagManager:
   tags:
   - objedt
   - Ground
+  - Player
   layers:
   - Default
   - TransparentFX
