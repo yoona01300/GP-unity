@@ -44,5 +44,26 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Sky
+    uniqueID: 0
+    locked: 0
+  - name: Far Background
+    uniqueID: 0
+    locked: 0
+  - name: Background
+    uniqueID: 332801758
+    locked: 0
+  - name: Playfield
+    uniqueID: 1214362012
+    locked: 0
+  - name: Foreground
+    uniqueID: 812909395
+    locked: 0
+  - name: FarBackground
+    uniqueID: 1546169447
+    locked: 0
+  - name: Midground
+    uniqueID: 0
+    locked: 0
   m_RenderingLayers:
   - Default
