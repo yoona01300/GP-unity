@@ -6,8 +6,17 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/VShooter/Generated/VShooter.unity
-    guid: 99199423919baeb4393cc374675b562b
+    path: Assets/Scenes/TitleScene.unity
+    guid: 3414f123feb0caa48b37f1f89468c51b
+  - enabled: 1
+    path: Assets/Scenes/GameScene.unity
+    guid: 220a708046c2ef3498b62d6045c3b972
+  - enabled: 1
+    path: Assets/Scenes/ResultScene.unity
+    guid: cbea31b1d7af53f4aa4e3fd27db5d079
+  - enabled: 1
+    path: Assets/Scenes/ShopScene.unity
+    guid: bb5617075e5afc948b7bc8647e5315fc
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
